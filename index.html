@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Coca-Cola Origins & Business Innovation in Georgia (1886–1910)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+
+  <!-- MarkerCluster CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"
+  />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"
+  />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    h2 {
+      text-align: center;
+      padding: 12px;
+      margin: 0;
+      background-color: #b11226;
+      color: white;
+    }
+
+    #map {
+      height: 90vh;
+      width: 100%;
+    }
+
+    .popup-content {
+      max-height: 220px;
+      overflow-y: auto;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .popup-content img {
+      width: 100%;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+
+<body>
+  <h2>Coca-Cola Founding & Business Innovation in Georgia (1886–1910)</h2>
+  <div id="map"></div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- MarkerCluster JS -->
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
+  <script>
+    var map = L.map("map").setView([33.75, -84.39], 7);
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18,
+      attribution: "© OpenStreetMap contributors",
+    }).addTo(map);
+
+    var markers = L.markerClusterGroup();
+
+    var locations = [
+      {
+        coords: [33.7634, -84.4025],
+        title: "Jacob’s Pharmacy – Atlanta (1886)",
+        description: `
+          <div class="popup-content">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Jacobs_Pharmacy_Atlanta.jpg">
+            <strong>Year:</strong> 1886<br>
+            <strong>Inventor:</strong> Dr. John Stith Pemberton<br>
+            <strong>Innovation:</strong> Creation of Coca-Cola.<br>
+            <strong>Impact:</strong> Origin of one of Georgia’s most influential companies.
+          </div>
+        `,
+      },
+      {
+        coords: [33.755, -84.392],
+        title: "Asa Candler’s First Office – Atlanta (1892)",
+        description: `
+          <div class="popup-content">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/4b/Asa_Candler.jpg">
+            <strong>Year:</strong> 1892<br>
+            <strong>Leader:</strong> Asa Griggs Candler<br>
+            <strong>Innovation:</strong> Corporate incorporation.<br>
+            <strong>Impact:</strong> Established Atlanta as Coca-Cola’s headquarters.
+          </div>
+        `,
+      },
+      {
+        coords: [33.7585, -84.3955],
+        title: "Early Advertising Operations – Atlanta (1890s)",
+        description: `
+          <div class="popup-content">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/9c/Coca-Cola_ad_1890s.jpg">
+            <strong>Period:</strong> 1890s<br>
+            <strong>Innovation:</strong> Mass branding & coupon advertising.<br>
+            <strong>Impact:</strong> Set new standards for American marketing.
+          </div>
+        `,
+      },
+      {
+        coords: [33.7489, -84.3879],
+        title: "First Bottling Agreement – Atlanta (1899)",
+        description: `
+          <div class="popup-content">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Early_Coca-Cola_bottles.jpg">
+            <strong>Year:</strong> 1899<br>
+            <strong>Innovation:</strong> Franchised bottling system.<br>
+            <strong>Impact:</strong> Enabled national expansion.
+          </div>
+        `,
+      },
+      {
+        coords: [33.742, -84.4015],
+        title: "Early Syrup Manufacturing – Atlanta (1900s)",
+        description: `
+          <div class="popup-content">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Early_Coca-Cola_factory.jpg">
+            <strong>Period:</strong> Early 1900s<br>
+            <strong>Innovation:</strong> Centralized syrup production.<br>
+            <strong>Impact:</strong> Ensured product consistency during growth.
+          </div>
+        `,
+      },
+    ];
+
+    locations.forEach((loc) => {
+      markers.addLayer(
+        L.marker(loc.coords).bindPopup(
+          `<strong>${loc.title}</strong><br>${loc.description}`
+        )
+      );
+    });
+
+    map.addLayer(markers);
+  </script>
+</body>
+</html>
